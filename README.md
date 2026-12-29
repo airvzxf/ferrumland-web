@@ -32,6 +32,8 @@ python3 scripts/check-links.py   # links to other sites
 
 Things that a new version should not forget:
 
+- After a change in `site.css` or `site.js`, run `python3 scripts/check-site.py --fix`:
+  browsers keep the old file for hours, and the new `?v=` makes them ask again.
 - Privacy and terms carry a date: change it when the text changes.
 - Fonts are cached for a year: a new version of one needs a new file name.
 - `src/.well-known/security.txt` expires every year. The checks say so a month
