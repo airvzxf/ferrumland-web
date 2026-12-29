@@ -10,6 +10,12 @@ test("the headers protect the site", async ({ request }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
 });
 
+for (const path of ["/", "/privacy", "/terms", "/credits", "/es/", "/es/privacy"]) {
+  test(`${path} does not let Cloudflare add its analytics`, async ({ request }) => {
+    expect((await request.get(path)).headers()["cache-control"]).toContain("no-transform");
+  });
+}
+
 test("a page that does not exist says so, and leads home", async ({ page }) => {
   const response = await page.goto("/es/nothing-here");
   expect(response.status()).toBe(404);

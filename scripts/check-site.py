@@ -10,12 +10,16 @@ is written by hand. This script fails when:
   * a page loads something from another site, or has an inline script or style
     (the Content-Security-Policy of src/_headers would block it);
   * canonical, hreflang or sitemap.xml do not match the address of the page;
-  * security.txt is about to expire.
+  * security.txt is about to expire;
+  * the ?v= of site.css or site.js is not the one of the file. Browsers keep
+    these files for hours, and a new value makes them ask again.
 
-  python3 scripts/check-site.py
+  python3 scripts/check-site.py          check
+  python3 scripts/check-site.py --fix    write the right ?v= in every page first
 """
 
 import datetime
+import hashlib
 import re
 import sys
 from html.parser import HTMLParser
@@ -25,7 +29,22 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 SITE = "https://ferrumland.org"
 LOADS = {"img": "src", "script": "src", "source": "srcset", "iframe": "src", "video": "src", "audio": "src"}
 
+VERSIONED = ("/site.css", "/site.js")
+
 errors = []
+
+
+def digest(url):
+    return hashlib.sha256((SRC / url[1:]).read_bytes()).hexdigest()[:10]
+
+
+def fix():
+    for path in SRC.rglob("*.html"):
+        text = old = path.read_text(encoding="utf-8")
+        for url in VERSIONED:
+            text = re.sub(re.escape(url) + r"(\?v=\w*)?(?=\")", f"{url}?v={digest(url)}", text)
+        if text != old:
+            path.write_text(text, encoding="utf-8")
 
 
 class Page(HTMLParser):
@@ -59,10 +78,13 @@ class Page(HTMLParser):
             self.error(f"inline script or style in <{tag}>")
 
     def load(self, url):
+        url, _, version = url.partition("?v=")
         if not url.startswith("/"):
             self.error(f"loads from another site: {url}")
         elif not (SRC / url[1:]).is_file():
             self.error(f"missing file: {url}")
+        elif url in VERSIONED and version != digest(url):
+            self.error(f"{url} has an old ?v=: run scripts/check-site.py --fix")
 
     def error(self, message):
         errors.append(f"{self.name}: {message}")
@@ -78,6 +100,8 @@ def address(name):
 
 
 def main():
+    if "--fix" in sys.argv:
+        fix()
     pages = {p.name: p for p in (Page(f) for f in sorted(SRC.rglob("*.html"))) if p.name != "404.html"}
     lost = Page(SRC / "404.html")
     by_address = {address(name): page for name, page in pages.items()}
