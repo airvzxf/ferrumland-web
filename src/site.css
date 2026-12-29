@@ -1,0 +1,928 @@
+/* ferrumland.org
+ *
+ * The page goes down the floating island of the logo: the snowy peak (the
+ * cover), the green land (the world), the rock (the dungeons) and the forge
+ * at the bottom (what changes, and how to play). Every colour comes from the
+ * logo, docs/logo/island.svg in the repository of the game.
+ */
+
+@font-face {
+  font-family: "Metamorphous";
+  src: url("/fonts/metamorphous.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/alegreya-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/alegreya-sans-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/alegreya-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --snow: #f1f4f8;
+  --steel: #b9c4d1;
+  --iron: #3a4350;
+  --slate: #1a2029;
+  --moss: #14281c;
+  --grass: #7cc087;
+  --coal: #150f0d;
+  --ember: #ffab47;
+  --lava: #d9592b;
+
+  --display: "Metamorphous", "Palatino Linotype", serif;
+  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+
+  --page: min(1180px, 100% - 2 * clamp(1.25rem, 5vw, 3rem));
+  --step: clamp(14px, 2.2vw, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--coal);
+  color: var(--snow);
+  font: 400 clamp(1.125rem, 0.35vw + 1.02rem, 1.3125rem) / 1.55 var(--body);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 1.7vw, 1.65rem);
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--ember);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ember);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--snow);
+  color: var(--slate);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+/* Buttons: cut like a block, with the lit edge on top. */
+
+.button {
+  display: inline-block;
+  padding: 0.7em 1.35em 0.75em;
+  background: var(--ember);
+  color: #23130a;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow:
+    inset 0 3px 0 #ffd08f,
+    inset 0 -4px 0 #c26a1c;
+  transition: transform 0.12s ease-out;
+}
+
+.button:hover {
+  color: #23130a;
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button.plain {
+  background: rgb(17 21 27 / 0.72);
+  color: var(--snow);
+  box-shadow:
+    inset 0 3px 0 rgb(185 196 209 / 0.45),
+    inset 0 -4px 0 rgb(0 0 0 / 0.5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Top bar */
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  padding-block: 1.1rem;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.top a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: auto;
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+
+.home img {
+  width: 34px;
+  height: 34px;
+}
+
+.lang {
+  padding-inline: 0.7rem;
+  border: 2px solid rgb(241 244 248 / 0.4);
+}
+
+/* Cover */
+
+.cover {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: max(36rem, min(100svh, 62rem));
+  padding-block: 7rem calc(var(--step) * 4 + 1.5rem);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cover-art,
+.cover-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 50%;
+}
+
+.cover-art {
+  z-index: -2;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgb(20 22 28 / 0.72), rgb(20 22 28 / 0) 62%),
+    linear-gradient(to top, rgb(20 22 28 / 0.55), rgb(20 22 28 / 0) 45%);
+}
+
+.cover h1 {
+  margin-left: -0.04em;
+  background: linear-gradient(#ffffff 25%, #aebccc 78%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(3.1rem, 8.9vw, 7.2rem);
+  line-height: 1.05;
+}
+
+.cover p {
+  margin-block: 0.6rem 1.9rem;
+  max-width: 27ch;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.3;
+}
+
+.cover .note {
+  margin-block: 1.3rem 0;
+  max-width: 48ch;
+  color: #dfe5ec;
+  font-size: 1rem;
+}
+
+.sky-island {
+  position: absolute;
+  left: 49%;
+  top: 9%;
+  z-index: -1;
+  width: clamp(160px, min(18.5vw, 30svh), 320px);
+  animation: hover 9s ease-in-out infinite alternate;
+}
+
+.sky-island::after {
+  content: "";
+  position: absolute;
+  inset: 45% 15% -5%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(255 171 71 / 0.55), transparent);
+}
+
+.spark {
+  position: absolute;
+  bottom: 12%;
+  width: 5px;
+  height: 5px;
+  background: var(--ember);
+  opacity: 0;
+  animation: spark 5s linear infinite;
+}
+
+.spark:nth-of-type(1) {
+  left: 38%;
+}
+.spark:nth-of-type(2) {
+  left: 52%;
+  animation-delay: 1.1s;
+}
+.spark:nth-of-type(3) {
+  left: 60%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 2.3s;
+}
+.spark:nth-of-type(4) {
+  left: 45%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 3.4s;
+}
+
+@keyframes hover {
+  to {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, 150px);
+  }
+}
+
+/* The layers of the island. Each one starts with a stepped edge, as blocks. */
+
+.layer {
+  position: relative;
+  margin-top: calc(var(--step) * -4);
+  padding-block: calc(var(--step) * 3 + clamp(3rem, 6vw, 5rem)) calc(var(--step) * 4 + clamp(3rem, 6vw, 5rem));
+  clip-path: polygon(
+    0 calc(var(--step) * 2),
+    7% calc(var(--step) * 2),
+    7% var(--step),
+    16% var(--step),
+    16% 0,
+    31% 0,
+    31% var(--step),
+    39% var(--step),
+    39% calc(var(--step) * 2),
+    47% calc(var(--step) * 2),
+    47% calc(var(--step) * 3),
+    64% calc(var(--step) * 3),
+    64% calc(var(--step) * 2),
+    73% calc(var(--step) * 2),
+    73% var(--step),
+    88% var(--step),
+    88% calc(var(--step) * 2),
+    95% calc(var(--step) * 2),
+    95% calc(var(--step) * 3),
+    100% calc(var(--step) * 3),
+    100% 100%,
+    0 100%
+  );
+}
+
+.layer.turn {
+  clip-path: polygon(
+    0 0,
+    11% 0,
+    11% var(--step),
+    22% var(--step),
+    22% calc(var(--step) * 2),
+    35% calc(var(--step) * 2),
+    35% calc(var(--step) * 3),
+    52% calc(var(--step) * 3),
+    52% calc(var(--step) * 2),
+    61% calc(var(--step) * 2),
+    61% var(--step),
+    79% var(--step),
+    79% 0,
+    91% 0,
+    91% var(--step),
+    100% var(--step),
+    100% 100%,
+    0 100%
+  );
+}
+
+.lead {
+  margin-top: 1.1rem;
+  font-size: 1.2em;
+  line-height: 1.45;
+}
+
+/* Land */
+
+.land {
+  background: linear-gradient(#1f4029, var(--moss) 55%);
+}
+
+.views {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.view:first-child {
+  grid-row: span 2;
+}
+
+.view picture {
+  display: block;
+  margin-bottom: 1.1rem;
+}
+
+.view img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.view:first-child img {
+  aspect-ratio: 7 / 6.6;
+}
+
+.view p {
+  margin-top: 0.4rem;
+  color: #d6e5d9;
+}
+
+/* Rock */
+
+.rock {
+  padding-top: 0;
+  background: var(--slate);
+}
+
+.boss {
+  position: relative;
+  display: block;
+}
+
+.boss img {
+  width: 100%;
+  height: clamp(24rem, 56vw, 52rem);
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+
+.boss::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 -1px;
+  background: linear-gradient(transparent, var(--slate) 92%);
+}
+
+.rock-text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-top: clamp(-9rem, -11vw, -4rem);
+}
+
+.weapons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weapons li {
+  padding: 1.4rem 0.5rem;
+  background: #232b36;
+  box-shadow:
+    inset 0 3px 0 #465263,
+    inset 0 -4px 0 #11151b,
+    inset 3px 0 0 #2f3946;
+  text-align: center;
+}
+
+.weapons img {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.5rem;
+  image-rendering: pixelated;
+}
+
+.dungeons {
+  margin-top: 1.8rem;
+  max-width: none;
+  color: var(--steel);
+}
+
+/* Forge */
+
+.forge {
+  background:
+    radial-gradient(60rem 34rem at 88% 12rem, rgb(217 89 43 / 0.32), transparent 70%),
+    radial-gradient(50rem 40rem at 0 62%, rgb(217 89 43 / 0.2), transparent 70%), var(--coal);
+}
+
+.work {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.piece {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.piece:nth-child(even) picture {
+  order: 1;
+}
+
+.piece:nth-child(even) {
+  grid-template-columns: 5fr 7fr;
+}
+
+.piece img {
+  width: 100%;
+  border: 4px solid var(--iron);
+  border-color: #55606f #2b323c #20262e #465160;
+}
+
+.piece p {
+  margin-top: 0.7rem;
+}
+
+.asked {
+  color: var(--ember);
+  font-style: italic;
+}
+
+.more {
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid #4a3128;
+}
+
+.more li {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 0.2rem 2rem;
+  padding-block: 0.95rem;
+  border-bottom: 2px solid #4a3128;
+}
+
+.forge .actions {
+  margin-top: 2.2rem;
+}
+
+/* Play */
+
+.play {
+  background: linear-gradient(#2c1a13, #1c1210 30rem);
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.75rem;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem 1.8rem;
+  background: #35221a;
+  box-shadow:
+    inset 0 4px 0 #6b4431,
+    inset 0 -5px 0 #150d0a;
+}
+
+.way p {
+  margin-top: 0.6rem;
+}
+
+.state {
+  order: -1;
+  margin: 0 0 0.7rem !important;
+  color: var(--ember);
+  font-weight: 700;
+}
+
+.way.ready .state {
+  color: var(--grass);
+}
+
+.build {
+  margin-top: 3.2rem;
+}
+
+.build p {
+  margin-top: 0.7rem;
+}
+
+.code {
+  position: relative;
+  margin-top: 1.3rem;
+}
+
+pre {
+  margin: 0;
+  padding: 1.3rem 1.4rem;
+  overflow-x: auto;
+  background: #0d0a09;
+  border-left: 5px solid var(--lava);
+  color: #f3e3d3;
+  font:
+    400 0.95rem/1.7 ui-monospace,
+    "Cascadia Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.copy {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  background: #4a3128;
+  color: var(--snow);
+  font: 700 0.95rem var(--body);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: #6b4431;
+}
+
+/* Community and credit */
+
+.people {
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  background: var(--slate);
+}
+
+.people .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem clamp(2rem, 6vw, 5.5rem);
+}
+
+.people h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.people p {
+  margin-top: 0.9rem;
+}
+
+.links {
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  padding-block: 0.75rem;
+  border-top: 2px solid var(--iron);
+}
+
+.links a {
+  font-weight: 700;
+}
+
+.bottom {
+  padding-block: 2rem 2.6rem;
+  background: #11151b;
+  color: var(--steel);
+  font-size: 1rem;
+}
+
+.bottom .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+}
+
+.bottom p {
+  flex-basis: 100%;
+  max-width: none;
+}
+
+/* The island as a map of the page: on wide screens its layers come apart, and
+ * the one on screen slides out. */
+
+.depth {
+  display: none;
+}
+
+@media (min-width: 1420px) {
+  .depth {
+    position: fixed;
+    left: 1.4rem;
+    top: 50%;
+    z-index: 5;
+    display: block;
+    width: 84px;
+    height: 132px;
+    margin-top: -66px;
+  }
+
+  .depth a {
+    position: absolute;
+    left: 0;
+    width: 84px;
+    height: 84px;
+    color: var(--snow);
+    text-decoration: none;
+    filter: brightness(0.55);
+    transition:
+      transform 0.25s ease-out,
+      filter 0.25s ease-out;
+  }
+
+  .depth a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/img/island.svg") center / contain;
+    clip-path: inset(var(--from) 0 var(--to) 0);
+  }
+
+  .depth a:nth-child(1) {
+    --from: 0%;
+    --to: 64%;
+    top: 0;
+    clip-path: inset(0 -9rem 64% 0);
+  }
+  .depth a:nth-child(2) {
+    --from: 36%;
+    --to: 37%;
+    top: 9px;
+    clip-path: inset(36% -9rem 37% 0);
+  }
+  .depth a:nth-child(3) {
+    --from: 63%;
+    --to: 19%;
+    top: 18px;
+    clip-path: inset(63% -9rem 19% 0);
+  }
+  .depth a:nth-child(4) {
+    --from: 81%;
+    --to: 0%;
+    top: 27px;
+    clip-path: inset(81% -9rem 0 0);
+  }
+
+  .depth span {
+    position: absolute;
+    left: 92px;
+    top: calc((var(--from) + 100% - var(--to)) / 2);
+    padding: 0 0.5rem;
+    background: rgb(17 21 27 / 0.85);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.2s;
+  }
+
+  .depth a:hover,
+  .depth a:focus-visible,
+  .depth a[aria-current] {
+    filter: none;
+    transform: translateX(9px);
+  }
+
+  .depth a:hover span,
+  .depth a:focus-visible span {
+    opacity: 1;
+  }
+}
+
+/* Text pages: privacy, terms, credits and 404 */
+
+.paper {
+  display: flow-root;
+  min-height: 100svh;
+  background: var(--slate);
+}
+
+.paper .top {
+  position: static;
+  background: #11151b;
+}
+
+.paper main {
+  width: min(44rem, 100% - 2 * clamp(1.25rem, 5vw, 3rem));
+  margin: clamp(2.5rem, 7vw, 5rem) auto clamp(4rem, 9vw, 7rem);
+}
+
+.paper h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.paper h2 {
+  margin-top: 2.6rem;
+  font-size: 1.55rem;
+}
+
+.paper p,
+.paper ul {
+  margin-top: 0.8rem;
+}
+
+.paper ul {
+  padding-left: 1.2rem;
+}
+
+.paper li + li {
+  margin-top: 0.4rem;
+}
+
+.paper .date {
+  color: var(--steel);
+}
+
+.lost {
+  text-align: center;
+}
+
+.lost img {
+  margin: 0 auto 1.5rem;
+}
+
+.lost p {
+  margin-inline: auto;
+}
+
+.lost .actions {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .views,
+  .rock-text,
+  .piece,
+  .piece:nth-child(even),
+  .ways,
+  .people .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .piece:nth-child(even) picture {
+    order: 0;
+  }
+
+  .view:first-child img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .weapons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .more li {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .top nav {
+    display: none;
+  }
+
+  .cover::before {
+    background: linear-gradient(to top, rgb(20 22 28 / 0.88) 20%, rgb(20 22 28 / 0) 75%);
+  }
+
+  .cover-art img {
+    object-position: 60% 0;
+  }
+
+  .cover h1 {
+    font-size: 13.2vw;
+  }
+
+  .sky-island {
+    left: 7%;
+    top: 13%;
+    width: 38vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

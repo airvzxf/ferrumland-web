@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ferrumland.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/privacy" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/privacy" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/terms" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/terms" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/credits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/credits" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/credits" />
+  </url>
+  <url>
+    <loc>https://ferrumland.org/es/credits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ferrumland.org/credits" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ferrumland.org/es/credits" />
+  </url>
+</urlset>
