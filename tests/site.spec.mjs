@@ -26,6 +26,8 @@ test("a page that does not exist says so, and leads home", async ({ page }) => {
 for (const [path, target] of [
   ["/github", "https://github.com/airvzxf/ferrumland"],
   ["/youtube", "https://www.youtube.com/@ferrumland"],
+  ["/discord", "https://discord.com/invite/STNGUWn52K"],
+  ["/es/discord", "https://discord.com/invite/STNGUWn52K"],
   ["/issues", "https://github.com/airvzxf/ferrumland/issues"],
   ["/download", "/#play"],
   ["/es/download", "/es/#play"],
