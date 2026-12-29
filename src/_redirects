@@ -1,0 +1,9 @@
+# Short addresses for videos, chats and posts: the link they lead to can change
+# here, without editing what was already published.
+/github https://github.com/airvzxf/ferrumland 302
+/youtube https://www.youtube.com/@ferrumland 302
+/issues https://github.com/airvzxf/ferrumland/issues 302
+/play /#play 302
+/download /#play 302
+/es/play /es/#play 302
+/es/download /es/#play 302

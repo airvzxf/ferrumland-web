@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ferrumland: un mundo abierto de vóxeles para explorar en grupo</title>
+    <meta
+      name="description"
+      content="Ferrumland es un RPG multijugador de vóxeles, gratuito y de código abierto. Escálalo, sobrevuélalo y excava en él, a solas o con amigos. Sus jugadores deciden qué se forja después."
+    />
+    <link rel="canonical" href="https://ferrumland.org/es/" />
+    <link rel="alternate" hreflang="en" href="https://ferrumland.org/" />
+    <link rel="alternate" hreflang="es" href="https://ferrumland.org/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://ferrumland.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ferrumland" />
+    <meta property="og:title" content="Ferrumland" />
+    <meta
+      property="og:description"
+      content="Un RPG de vóxeles gratuito y de código abierto. Sus jugadores deciden qué se forja después."
+    />
+    <meta property="og:url" content="https://ferrumland.org/es/" />
+    <meta property="og:image" content="https://ferrumland.org/img/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="La isla de hierro de Ferrumland en el cielo, sobre un valle verde, con un jugador que la mira desde un acantilado"
+    />
+    <meta property="og:locale" content="es" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1a2029" />
+    <link rel="icon" href="/img/island.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/metamorphous.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Saltar al contenido</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="home" href="/es/"><img src="/img/island.svg" alt="" width="34" height="34" />Ferrumland</a>
+        <nav aria-label="Principal">
+          <a href="/es/#world">Mundo</a>
+          <a href="/es/#forge">Lo que forjamos</a>
+          <a href="/es/#play">Jugar</a>
+          <a href="/es/#community">Comunidad</a>
+        </nav>
+        <a class="lang" href="/" hreflang="en" lang="en">English</a>
+      </div>
+    </header>
+
+    <nav class="depth" aria-label="Partes de la página">
+      <a href="#peak"><span>La cima</span></a>
+      <a href="#world"><span>El mundo</span></a>
+      <a href="#rock"><span>Bajo la roca</span></a>
+      <a href="#forge"><span>La forja</span></a>
+    </nav>
+
+    <main id="content">
+      <section class="cover" id="peak" data-layer="peak">
+        <picture class="cover-art">
+          <source media="(max-width: 700px)" srcset="/img/peak-tall.avif" type="image/avif" />
+          <source media="(max-width: 700px)" srcset="/img/peak-tall.jpg" />
+          <source srcset="/img/peak.avif" type="image/avif" />
+          <img
+            src="/img/peak.jpg"
+            alt="Un jugador al borde de un acantilado mira un valle amplio de colinas verdes al atardecer"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="sky-island" aria-hidden="true">
+          <i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i>
+          <img src="/img/island.svg" alt="" width="330" height="330" />
+        </div>
+        <div class="wrap">
+          <h1>Ferrumland</h1>
+          <p>Un mundo abierto de vóxeles. Escálalo, sobrevuélalo, excava en él, a solas o con amigos.</p>
+          <div class="actions">
+            <a class="button" href="#play">Cómo jugar</a>
+            <a class="button plain" href="#world">Ver el mundo</a>
+          </div>
+          <p class="note">
+            Gratuito y de código abierto, basado en <a href="https://veloren.net">Veloren</a>. Sin compras ni anuncios.
+          </p>
+        </div>
+      </section>
+
+      <section class="layer land" id="world" data-layer="world">
+        <div class="wrap">
+          <h2>El mundo tiene sus propios planes</h2>
+          <p class="lead">
+            Aquí nadie te espera. Los comerciantes se echan al camino, los dirigibles salen a su hora y en el pueblo de
+            al lado alguien necesita ayuda.
+          </p>
+          <div class="views">
+            <article class="view">
+              <picture>
+                <source srcset="/img/bridge.avif" type="image/avif" />
+                <img
+                  src="/img/bridge.jpg"
+                  alt="Un puente blanco sobre un río, en un bosque de árboles rojos gigantes y flores amarillas"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                />
+              </picture>
+              <h3>Pueblos que merecen el viaje</h3>
+              <p>
+                Los comerciantes van de pueblo en pueblo y paran unos minutos en cada uno. Comercia con ellos, usa el
+                yunque y las demás estaciones, o pregunta por ahí si hay alguna misión.
+              </p>
+            </article>
+            <article class="view">
+              <picture>
+                <source srcset="/img/airships.avif" type="image/avif" />
+                <img
+                  src="/img/airships.jpg"
+                  alt="Dos dirigibles de madera cruzan un cielo rojo sobre una torre y un río"
+                  width="1100"
+                  height="619"
+                  loading="lazy"
+                />
+              </picture>
+              <h3>Dirigibles con horario</h3>
+              <p>
+                Siguen rutas fijas entre los pueblos, y el mapa cuenta los minutos hasta la próxima parada. Súbete, o
+                salta a mitad de camino y abre el ala delta.
+              </p>
+            </article>
+            <article class="view">
+              <picture>
+                <source srcset="/img/aurora.avif" type="image/avif" />
+                <img
+                  src="/img/aurora.jpg"
+                  alt="Un jugador monta un animal oscuro de noche, bajo una aurora verde y azul"
+                  width="1100"
+                  height="619"
+                  loading="lazy"
+                />
+              </picture>
+              <h3>Lejos de cualquier camino</h3>
+              <p>
+                Nieve, desierto, selva, pantano, sabana. Cada tierra tiene sus criaturas, y algunas se dejan domar y
+                montar.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer turn rock" id="rock" data-layer="rock">
+        <picture class="boss">
+          <source srcset="/img/forgemaster.avif" type="image/avif" />
+          <img
+            src="/img/forgemaster.jpg"
+            alt="Un jugador pelea contra un jefe enorme con armadura, lleno de carbón ardiendo, en una sala con ríos de lava"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </picture>
+        <div class="wrap">
+          <div class="rock-text">
+            <h2>Bajo la roca ya vive alguien</h2>
+            <p>Seis armas, cada una con su árbol de habilidades. Abre todos si quieres: aquí no se elige clase.</p>
+          </div>
+          <ul class="weapons">
+            <li><img src="/img/weapon-sword.png" alt="" width="24" height="24" loading="lazy" />Espada</li>
+            <li><img src="/img/weapon-axe.png" alt="" width="24" height="24" loading="lazy" />Hacha</li>
+            <li><img src="/img/weapon-hammer.png" alt="" width="24" height="24" loading="lazy" />Martillo</li>
+            <li><img src="/img/weapon-bow.png" alt="" width="24" height="24" loading="lazy" />Arco</li>
+            <li><img src="/img/weapon-staff.png" alt="" width="24" height="24" loading="lazy" />Bastón de fuego</li>
+            <li><img src="/img/weapon-sceptre.png" alt="" width="24" height="24" loading="lazy" />Cetro</li>
+          </ul>
+          <p class="dungeons">
+            Pruébalas en fortalezas de retorcidos y de adlet, catacumbas haniwa, ruinas de terracota, islas sahagin,
+            mazmorras de mirmidones y de cultistas, o en un castillo vampiro.
+          </p>
+        </div>
+      </section>
+
+      <section class="layer forge" id="forge" data-layer="forge">
+        <div class="wrap">
+          <h2>Los jugadores piden. Ferrumland forja.</h2>
+          <p class="lead">
+            Ferrumland empezó en septiembre de 2026 con una lista: lo que pedían los jugadores de Veloren, el juego en
+            el que se basa. La vamos forjando en público, pieza por pieza.
+          </p>
+
+          <div class="work">
+            <article class="piece">
+              <picture>
+                <source srcset="/img/map.avif" type="image/avif" />
+                <img
+                  src="/img/map.jpg"
+                  alt="El mapa del juego, con dirigibles, las líneas de sus rutas y los minutos hasta cada parada"
+                  width="700"
+                  height="500"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <h3>Los dirigibles, en el mapa</h3>
+                <p class="asked">Los jugadores preguntaban dónde están los dirigibles y a dónde van.</p>
+                <p>
+                  El mapa enseña cada dirigible, su ruta y los minutos hasta su próxima parada. Si está a punto de
+                  salir, se ve la cuenta atrás.
+                  <a href="https://github.com/airvzxf/ferrumland/issues/5">Cómo se hizo</a>
+                </p>
+              </div>
+            </article>
+            <article class="piece">
+              <picture>
+                <source srcset="/img/bag.avif" type="image/avif" />
+                <img
+                  src="/img/bag.jpg"
+                  alt="La mochila del jugador, con una búsqueda de cuero, los objetos que coinciden y una barra con el desgaste de cada uno"
+                  width="420"
+                  height="300"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <h3>Una mochila que avisa</h3>
+                <p class="asked">Los jugadores pedían un aviso antes de que se rompiera su equipo.</p>
+                <p>
+                  Lo gastado lleva una barra y se pone amarillo, naranja y rojo antes de romperse. Y la mochila ahora
+                  tiene buscador.
+                  <a href="https://github.com/airvzxf/ferrumland/issues/89">Cómo se hizo</a>
+                </p>
+              </div>
+            </article>
+            <article class="piece">
+              <picture>
+                <source srcset="/img/lantern.avif" type="image/avif" />
+                <img
+                  src="/img/lantern.jpg"
+                  alt="Un jugador de noche, en el círculo de luz cálida de un farol"
+                  width="1000"
+                  height="714"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <h3>Un farol para noches de verdad</h3>
+                <p class="asked">
+                  Dieciocho jugadores dijeron que las noches eran demasiado oscuras para el primer farol.
+                </p>
+                <p>
+                  Las noches siguen siendo oscuras, pero todos los faroles alcanzan el doble, también el primero.
+                  <a href="https://github.com/airvzxf/ferrumland/issues/59">Cómo se hizo</a>
+                </p>
+              </div>
+            </article>
+            <article class="piece">
+              <picture>
+                <source srcset="/img/books.avif" type="image/avif" />
+                <img
+                  src="/img/books.jpg"
+                  alt="El diario, abierto por la lista de libros de recetas. Uno está desplegado y enseña lo que contiene"
+                  width="1200"
+                  height="860"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <h3>Todos los libros de recetas, en una lista</h3>
+                <p class="asked">Los jugadores querían saber qué libros de recetas les faltaban.</p>
+                <p>
+                  El diario los enseña todos y deja apagados los que aún no tienes. Abre cualquiera para ver qué enseña.
+                  <a href="https://github.com/airvzxf/ferrumland/issues/21">Cómo se hizo</a>
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <ul class="more">
+            <li>
+              <a href="https://github.com/airvzxf/ferrumland/issues/112">Tu botín es tuyo</a>
+              <span>Los aventureros ya no se llevan lo que ganaste peleando.</span>
+            </li>
+            <li>
+              <a href="https://github.com/airvzxf/ferrumland/issues/49">Tratos claros, en monedas</a>
+              <span>La ventana del trato dice quién debe todavía, y cuánto.</span>
+            </li>
+            <li>
+              <a href="https://github.com/airvzxf/ferrumland/issues/86">Habilidades con números</a>
+              <span>Energía, daño, alcance y duración de cada habilidad.</span>
+            </li>
+            <li>
+              <a href="https://github.com/airvzxf/ferrumland/issues/70">Una salida del agujero</a>
+              <span>Si te quedas atascado, una orden te saca.</span>
+            </li>
+          </ul>
+
+          <div class="actions">
+            <a class="button" href="https://github.com/airvzxf/ferrumland/issues/new">Pide lo siguiente</a>
+            <a class="button plain" href="https://github.com/airvzxf/ferrumland/tree/main/docs/player-ideas"
+              >Leer la lista entera</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="layer turn play" id="play" data-layer="forge">
+        <div class="wrap">
+          <h2>Cómo jugar</h2>
+          <p class="lead">Ferrumland es joven. Esto es lo que se puede hacer hoy y lo que viene después.</p>
+          <div class="ways">
+            <article class="way ready">
+              <h3>Compilarlo</h3>
+              <p class="state">Listo hoy</p>
+              <p>
+                Compila el juego a partir de su código. Puedes jugar a solas, sin cuenta, o abrir un servidor para tus
+                amigos.
+              </p>
+            </article>
+            <article class="way">
+              <h3>Descargarlo</h3>
+              <p class="state">En la forja</p>
+              <p>
+                Las versiones para Linux, Windows y macOS son nuestro próximo trabajo. Para enterarte de la primera,
+                elige Watch → Custom → Releases en <a href="https://github.com/airvzxf/ferrumland">GitHub</a>, o sigue
+                <a href="https://github.com/airvzxf/ferrumland/releases.atom">su canal de avisos</a>.
+              </p>
+            </article>
+            <article class="way">
+              <h3>Nuestro servidor</h3>
+              <p class="state">Con invitación, por ahora</p>
+              <p>
+                play.ferrumland.org ya funciona, y solo entran jugadores invitados. Se abrirá a todo el mundo, con
+                <a href="https://auth.ferrumland.org/rules">reglas</a> y moderación.
+              </p>
+            </article>
+          </div>
+          <div class="build">
+            <h3>Para compilarlo</h3>
+            <p>
+              Hacen falta <a href="https://git-lfs.com">Git LFS</a>, <a href="https://rustup.rs">rustup</a> y las
+              <a href="https://book.veloren.net/contributors/development-tools.html">bibliotecas de tu sistema</a>. La
+              primera vez tarda un buen rato.
+            </p>
+            <div class="code">
+              <button class="copy" type="button" data-done="Copiado" data-failed="Cópialo a mano" hidden>Copiar</button>
+              <pre tabindex="0" aria-label="Órdenes para compilar el juego">
+git lfs install
+git clone https://github.com/airvzxf/ferrumland.git
+cd ferrumland
+cargo run --release --bin veloren-voxygen</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer people" id="community" data-layer="forge">
+        <div class="wrap">
+          <div>
+            <h2>Ven y cuéntalo</h2>
+            <p>Una idea, un fallo, un sonido que molesta. Lo leemos todo.</p>
+            <ul class="links">
+              <li>
+                <a href="https://github.com/airvzxf/ferrumland/issues">GitHub</a>: ideas, problemas y el propio código
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@ferrumland">YouTube</a>: los cambios, enseñados en el juego. Los
+                primeros vídeos están en camino
+              </li>
+              <li>
+                <!--email_off--><a href="mailto:ferrumland.game@gmail.com">ferrumland.game@gmail.com</a
+                ><!--/email_off-->: lo que no deba ser público
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Hecho sobre Veloren</h2>
+            <p>
+              Ferrumland parte de <a href="https://veloren.net">Veloren</a>, hecho por su comunidad de voluntarios. El
+              motor, el mundo, el arte y la música son casi todo trabajo suyo, y seguimos incorporando lo que hacen.
+              Gracias.
+            </p>
+            <p>
+              Ferrumland es un proyecto aparte: el equipo de Veloren no lo hace ni responde por él. Los dos juegos son
+              software libre con la licencia <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 3</a>.
+              <a href="/es/credits">Créditos de esta página</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <a href="/es/privacy">Privacidad</a>
+        <a href="/es/terms">Condiciones</a>
+        <a href="/es/credits">Créditos</a>
+        <a href="https://auth.ferrumland.org/">Tu cuenta</a>
+        <a href="https://github.com/airvzxf/ferrumland-web">Código de esta página</a>
+        <p>Software libre, sin garantía. No es un proyecto oficial de Veloren.</p>
+      </div>
+    </footer>
+  </body>
+</html>
