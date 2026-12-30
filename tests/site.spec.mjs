@@ -29,8 +29,8 @@ for (const [path, target] of [
   ["/discord", "https://discord.com/invite/STNGUWn52K"],
   ["/es/discord", "https://discord.com/invite/STNGUWn52K"],
   ["/issues", "https://github.com/airvzxf/ferrumland/issues"],
-  ["/download", "/#play"],
-  ["/es/download", "/es/#play"],
+  ["/download", "https://github.com/airvzxf/ferrumland/releases/latest"],
+  ["/es/download", "https://github.com/airvzxf/ferrumland/releases/latest"],
 ]) {
   test(`${path} is a short address`, async ({ request }) => {
     const response = await request.get(path, { maxRedirects: 0 });
