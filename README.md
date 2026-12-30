@@ -38,8 +38,8 @@ Things that a new version should not forget:
 - Fonts are cached for a year: a new version of one needs a new file name.
 - `src/.well-known/security.txt` expires every year. The checks say so a month
   before.
-- When there are builds to download, the section "How to play" and the short
-  address `/download` have to change, in both languages.
+- `/download` leads to the latest release on GitHub: a new version of the game needs
+  no change here.
 
 ## License
 
