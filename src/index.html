@@ -35,8 +35,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/metamorphous.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/site.css?v=bfe8baa953" />
-    <script src="/site.js?v=3dd4040eab" type="module"></script>
+    <link rel="stylesheet" href="/site.css?v=f3381221a3" />
+    <script src="/site.js?v=452f04d61a" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to the content</a>
@@ -315,14 +315,142 @@
           <h2>How to play</h2>
           <p class="lead">Ferrumland is young. This is what you can do today, and what comes next.</p>
           <div class="ways">
-            <article class="way ready">
-              <h3>Download it</h3>
-              <p class="state">Ready today</p>
-              <p>
-                For Windows, macOS and Linux. Play alone, without an account, or start a server for your friends.
-                Windows and macOS will warn you, because the programs are not signed: below is what to do.
-              </p>
-              <p><a class="button" href="/download">Download the game</a></p>
+            <article class="way ready get" id="download">
+              <div class="about">
+                <h3>Download it</h3>
+                <p class="state">Ready today</p>
+                <p>
+                  For Windows, macOS and Linux. Play alone, without an account, or start a server for your friends.
+                  Windows and macOS will warn you, because the programs are not signed: below is what to do.
+                </p>
+              </div>
+              <!-- releases: scripts/releases.py writes this part -->
+              <div class="latest">
+                <p class="version">
+                  <strong>Ferrumland <b>0.1.0</b></strong> <time datetime="2026-12-30">30 December 2026</time>
+                  <a href="https://github.com/airvzxf/ferrumland/releases/tag/v0.1.0">What changed</a>
+                </p>
+                <p data-for="windows" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                    >Download for Windows <small>Windows 10 or later, 64 bits. 397 MB, .zip</small></a
+                  >
+                </p>
+                <p data-for="macos" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                    >Download for macOS <small>macOS 11 or later, Apple silicon and Intel. 513 MB, .dmg</small></a
+                  >
+                </p>
+                <p data-for="linux" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                    >Download for Linux <small>Most computers, x86_64. 423 MB, .tar.xz</small></a
+                  >
+                </p>
+                <p data-for="linux-arm" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                    >Download for Linux on ARM <small>ARM computers, aarch64. 420 MB, .tar.xz</small></a
+                  >
+                </p>
+                <p data-for="phone" hidden>
+                  Ferrumland is for PC and Mac, not for phones or tablets. Open this page there, or choose the file
+                  here.
+                </p>
+                <details class="systems" open>
+                  <summary data-others="Other systems">Choose your system</summary>
+                  <ul>
+                    <li data-for="windows">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                        >Windows</a
+                      >
+                      <span>Windows 10 or later, 64 bits. 397 MB, .zip</span>
+                    </li>
+                    <li data-for="macos">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                        >macOS</a
+                      >
+                      <span>macOS 11 or later, Apple silicon and Intel. 513 MB, .dmg</span>
+                    </li>
+                    <li data-for="linux">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                        >Linux</a
+                      >
+                      <span>Most computers, x86_64. 423 MB, .tar.xz</span>
+                    </li>
+                    <li data-for="linux-arm">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                        >Linux on ARM</a
+                      >
+                      <span>ARM computers, aarch64. 420 MB, .tar.xz</span>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+              <div class="versions">
+                <details>
+                  <summary>See more versions</summary>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Version</th>
+                        <th scope="col">Download</th>
+                        <th scope="col">Changes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">0.1.0 <time datetime="2026-12-30">30 December 2026</time></th>
+                        <td>
+                          <ul>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                                >Windows</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                                >macOS</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                                >Linux</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                                >Linux on ARM</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/SHA256SUMS.txt"
+                                >SHA-256 sums</a
+                              >
+                            </li>
+                          </ul>
+                        </td>
+                        <td><a href="https://github.com/airvzxf/ferrumland/releases/tag/v0.1.0">What changed</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </details>
+                <p><a href="https://github.com/airvzxf/ferrumland/releases">All the versions on GitHub</a></p>
+              </div>
+              <!-- /releases -->
             </article>
             <article class="way ready">
               <h3>Build it yourself</h3>

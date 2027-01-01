@@ -58,6 +58,11 @@
   box-sizing: border-box;
 }
 
+/* Also where a rule below gives the element another display. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   background: var(--coal);
   color: var(--snow);
@@ -582,7 +587,7 @@ a:hover {
 
 .ways {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin-top: 2.75rem;
 }
@@ -610,6 +615,148 @@ a:hover {
 
 .way.ready .state {
   color: var(--grass);
+}
+
+/* The download: what it is on one side, and the files on the other. */
+
+.get {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 5fr 6fr;
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  font-variant-numeric: lining-nums;
+  /* The fonts arrive after the jump to #download, and move it a little. */
+  scroll-margin-top: 5rem;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+}
+
+.get .version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  margin: 0;
+}
+
+.version strong {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* The zeros of the display font look like the letter o. */
+.version b {
+  font-family: var(--body);
+  font-weight: 700;
+}
+
+.get time,
+.systems span {
+  color: #d9c3b4;
+}
+
+.get .button {
+  margin-top: 0.3rem;
+  font-size: 1.2em;
+}
+
+.get small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78em;
+  font-weight: 400;
+}
+
+.get details {
+  margin-top: 1.1rem;
+}
+
+.versions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  grid-column: 1 / -1;
+  padding-top: 1.1rem;
+  border-top: 2px solid #6b4431;
+}
+
+.versions > * {
+  margin: 0 !important;
+}
+
+.versions > p {
+  padding-block: 0.2rem;
+}
+
+/* The open table takes the whole width, and the link goes below it. */
+.versions details[open] {
+  flex-basis: 100%;
+}
+
+summary {
+  width: fit-content;
+  padding-block: 0.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+summary:hover,
+summary::marker {
+  color: var(--ember);
+}
+
+.get ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.systems li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+  padding-block: 0.5rem;
+  border-bottom: 2px solid #4a3128;
+}
+
+.systems a {
+  font-weight: 700;
+}
+
+.versions table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+
+.versions th,
+.versions td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 2px solid #4a3128;
+  text-align: left;
+  vertical-align: top;
+}
+
+.versions thead th {
+  color: #d9c3b4;
+  font-weight: 400;
+}
+
+.versions time {
+  display: block;
+  font-weight: 400;
+}
+
+.versions td ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
 }
 
 .build {
@@ -869,6 +1016,7 @@ pre {
   .piece,
   .piece:nth-child(even),
   .ways,
+  .get,
   .people .wrap {
     grid-template-columns: 1fr;
   }
@@ -893,6 +1041,15 @@ pre {
 @media (max-width: 700px) {
   .top nav {
     display: none;
+  }
+
+  .versions th,
+  .versions td {
+    padding-right: 0.5rem;
+  }
+
+  .versions :is(th, td):last-child {
+    padding-right: 0;
   }
 
   .cover::before {

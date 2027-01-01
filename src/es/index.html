@@ -35,8 +35,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/metamorphous.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/site.css?v=bfe8baa953" />
-    <script src="/site.js?v=3dd4040eab" type="module"></script>
+    <link rel="stylesheet" href="/site.css?v=f3381221a3" />
+    <script src="/site.js?v=452f04d61a" type="module"></script>
   </head>
   <body>
     <a class="skip" href="#content">Saltar al contenido</a>
@@ -314,14 +314,142 @@
           <h2>Cómo jugar</h2>
           <p class="lead">Ferrumland es joven. Esto es lo que se puede hacer hoy y lo que viene después.</p>
           <div class="ways">
-            <article class="way ready">
-              <h3>Descargarlo</h3>
-              <p class="state">Listo hoy</p>
-              <p>
-                Para Windows, macOS y Linux. Juega a solas, sin cuenta, o abre un servidor para tus amigos. Windows y
-                macOS te avisarán, porque los programas no van firmados: más abajo está qué hacer.
-              </p>
-              <p><a class="button" href="/es/download">Descargar el juego</a></p>
+            <article class="way ready get" id="download">
+              <div class="about">
+                <h3>Descargarlo</h3>
+                <p class="state">Listo hoy</p>
+                <p>
+                  Para Windows, macOS y Linux. Juega a solas, sin cuenta, o abre un servidor para tus amigos. Windows y
+                  macOS te avisarán, porque los programas no van firmados: más abajo está qué hacer.
+                </p>
+              </div>
+              <!-- releases: scripts/releases.py writes this part -->
+              <div class="latest">
+                <p class="version">
+                  <strong>Ferrumland <b>0.1.0</b></strong> <time datetime="2026-12-30">30 de diciembre de 2026</time>
+                  <a href="https://github.com/airvzxf/ferrumland/releases/tag/v0.1.0">Qué cambió</a>
+                </p>
+                <p data-for="windows" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                    >Descargar para Windows <small>Windows 10 o posterior, 64 bits. 397 MB, .zip</small></a
+                  >
+                </p>
+                <p data-for="macos" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                    >Descargar para macOS <small>macOS 11 o posterior, Apple silicon e Intel. 513 MB, .dmg</small></a
+                  >
+                </p>
+                <p data-for="linux" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                    >Descargar para Linux <small>Casi todas las PC, x86_64. 423 MB, .tar.xz</small></a
+                  >
+                </p>
+                <p data-for="linux-arm" hidden>
+                  <a
+                    class="button"
+                    href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                    >Descargar para Linux en ARM <small>Equipos con ARM, aarch64. 420 MB, .tar.xz</small></a
+                  >
+                </p>
+                <p data-for="phone" hidden>
+                  Ferrumland es para PC y Mac, no para teléfonos ni tabletas. Abre esta página ahí, o elige aquí el
+                  archivo.
+                </p>
+                <details class="systems" open>
+                  <summary data-others="Otros sistemas">Elige tu sistema</summary>
+                  <ul>
+                    <li data-for="windows">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                        >Windows</a
+                      >
+                      <span>Windows 10 o posterior, 64 bits. 397 MB, .zip</span>
+                    </li>
+                    <li data-for="macos">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                        >macOS</a
+                      >
+                      <span>macOS 11 o posterior, Apple silicon e Intel. 513 MB, .dmg</span>
+                    </li>
+                    <li data-for="linux">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                        >Linux</a
+                      >
+                      <span>Casi todas las PC, x86_64. 423 MB, .tar.xz</span>
+                    </li>
+                    <li data-for="linux-arm">
+                      <a
+                        href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                        >Linux en ARM</a
+                      >
+                      <span>Equipos con ARM, aarch64. 420 MB, .tar.xz</span>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+              <div class="versions">
+                <details>
+                  <summary>Ver más versiones</summary>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Versión</th>
+                        <th scope="col">Descargar</th>
+                        <th scope="col">Cambios</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">0.1.0 <time datetime="2026-12-30">30 de diciembre de 2026</time></th>
+                        <td>
+                          <ul>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-windows-x86_64.zip"
+                                >Windows</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-macos.dmg"
+                                >macOS</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-x86_64.tar.xz"
+                                >Linux</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/ferrumland-0.1.0-linux-aarch64.tar.xz"
+                                >Linux en ARM</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://github.com/airvzxf/ferrumland/releases/download/v0.1.0/SHA256SUMS.txt"
+                                >Sumas SHA-256</a
+                              >
+                            </li>
+                          </ul>
+                        </td>
+                        <td><a href="https://github.com/airvzxf/ferrumland/releases/tag/v0.1.0">Qué cambió</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </details>
+                <p><a href="https://github.com/airvzxf/ferrumland/releases">Todas las versiones en GitHub</a></p>
+              </div>
+              <!-- /releases -->
             </article>
             <article class="way ready">
               <h3>Compilarlo</h3>
