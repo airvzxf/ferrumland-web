@@ -6,6 +6,8 @@ name: Links
 #
 # A broken link fails the run; a redirect only warns, so the site can be
 # updated before the redirect disappears.
+#
+# It also fails when the home page does not offer the latest release of the game.
 
 on:
   schedule:
@@ -15,6 +17,7 @@ on:
     paths:
       - "src/**"
       - "scripts/check-links.py"
+      - "scripts/releases.py"
       - ".github/workflows/links.yml"
 
 permissions:
@@ -31,3 +34,8 @@ jobs:
           persist-credentials: false
       - name: Check the links
         run: python3 scripts/check-links.py
+      - name: Check the downloads
+        if: ${{ !cancelled() }}
+        run: python3 scripts/releases.py --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

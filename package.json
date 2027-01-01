@@ -15,7 +15,8 @@
     "serve": "wrangler pages dev src --ip 127.0.0.1 --port 8790",
     "test": "playwright test",
     "check": "python3 scripts/check-site.py && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "releases": "python3 scripts/releases.py && prettier --write src/index.html src/es/index.html"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -6,6 +6,9 @@ import { expect, test } from "@playwright/test";
 const names = ["", "privacy", "terms", "credits"];
 const paths = names.flatMap((name) => [`/${name}`, `/es/${name}`]);
 
+const openAll = (page) =>
+  page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+
 for (const path of paths) {
   test(`${path} loads clean`, async ({ page, baseURL }) => {
     const problems = [];
@@ -32,16 +35,18 @@ for (const path of paths) {
   test(`${path} is accessible`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
+    await openAll(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(", ")}`)).toEqual([]);
   });
 
   test(`${path} fits in narrow and wide screens`, async ({ page }) => {
     await page.goto(path);
+    await openAll(page);
     for (const width of [320, 390, 700, 900, 1420, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       const wide = await page.evaluate(() =>
-        [document.documentElement, ...document.querySelectorAll("h1, h2, h3, p, .button")]
+        [document.documentElement, ...document.querySelectorAll("h1, h2, h3, p, .button, details")]
           .filter((element) => element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0)
           .map((element) => element.textContent.trim().slice(0, 40)),
       );

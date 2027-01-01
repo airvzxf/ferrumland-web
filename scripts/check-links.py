@@ -31,6 +31,9 @@ SKIP = re.compile(r"^https://ferrumland\.org")
 # Sites that answer automated clients with 403/429/999.
 BOT_HOSTILE = re.compile(r"^https://(www\.gnu\.org|book\.veloren\.net)/")
 
+# GitHub answers every download with a redirect to an address that expires.
+DOWNLOAD = re.compile(r"^https://github\.com/[^/]+/[^/]+/releases/download/")
+
 USER_AGENT = "Mozilla/5.0 (compatible; ferrumland-web link checker)"
 
 
@@ -71,7 +74,7 @@ def main():
         answers = list(pool.map(status, outside))
     for url, (code, detail) in zip(outside, answers):
         lenient = bool(BOT_HOSTILE.match(url))
-        if code is not None and 200 <= code < 300:
+        if code is not None and (200 <= code < 300 or (code == 302 and DOWNLOAD.match(url))):
             print(f"ok    {code} {url}")
         elif code is not None and 300 <= code < 400:
             warnings += 1

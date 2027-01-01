@@ -38,8 +38,10 @@ Things that a new version should not forget:
 - Fonts are cached for a year: a new version of one needs a new file name.
 - `src/.well-known/security.txt` expires every year. The checks say so a month
   before.
-- `/download` leads to the latest release on GitHub: a new version of the game needs
-  no change here.
+- After publishing a version of the game, run `npm run releases` and merge the
+  change: it writes the version, its files and the table of versions in both home
+  pages. If nobody does, `links.yml` fails on Monday. Until then the page offers the
+  version before, which still works.
 
 ## License
 
